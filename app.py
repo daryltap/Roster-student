@@ -35,7 +35,8 @@ def load():
             raw=None,
         ), 400
     try:
-        loaded = yaml.load(body, Loader=yaml.Loader)
+        #This part now parses roster inputs as data, not executable Python objects
+        loaded = yaml.safe_load(body)
     except Exception:
         return render_template(
             "home.html",
